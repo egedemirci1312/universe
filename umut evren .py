@@ -35,7 +35,9 @@ PARAM_RANGES = {
 
 def random_model(seed=None):
     rng = np.random.default_rng(seed)
-    return {k: float(rng.uniform(*v)) for k, v in PARAM_RANGES.items()}
+    p = {k: float(rng.uniform(*v)) for k, v in PARAM_RANGES.items() if k != "Ok"}
+    p["Ok"] = 1.0 - p["Om"] - p["Ol"] - p["Or"]
+    return p
 
 # 1. Friedmann denklemi
 def friedmann_eq(a, t, Ho, Om, Ol, Or, Ok, w):
