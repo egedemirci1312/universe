@@ -122,7 +122,7 @@ def plot_composition(ax, p, title):
 
     ax.set_xscale("log")
     ax.set_xlim(0.1, 1e4)
-    ax.set_ylim(0, 100)
+    ax_a.set_ylim(0, 5)
     ax.set_xlabel("Kırmızıya kayma $z$ (log ölçek)", color="#aaaacc", fontsize=9)
     ax.set_ylabel("Toplam enerji yoğunluğunun %'si", color="#aaaacc", fontsize=9)
     ax.set_title(title, color="white", fontsize=10, pad=6)
