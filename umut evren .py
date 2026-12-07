@@ -93,6 +93,10 @@ def integrate_model(p):
     t_today   = t_span[today_idx]
     H_arr = np.array([hubble_parameter(z, **{k:p[k] for k in ("Ho","Om","Ol","Or","Ok","w")}) for z in z_arr])
     q_arr = np.array([deceleration_parameter(z, **{k:p[k] for k in ("Om","Ol","Or","Ok","w")}) for z in z_arr])
+    a = np.where(np.isfinite(a) & (a < 1e3), a, np.nan)
+if np.isnan(a).any():
+    a[np.argmax(np.isnan(a)):] = np.nan
+
     return t_span, a_t, t_today, H_arr, q_arr
 
 # Solidification renkleri
@@ -122,7 +126,7 @@ def plot_composition(ax, p, title):
 
     ax.set_xscale("log")
     ax.set_xlim(0.1, 1e4)
-    ax_a.set_ylim(0, 5)
+    ax_a.set_ylim(0, 100)
     ax.set_xlabel("Kırmızıya kayma $z$ (log ölçek)", color="#aaaacc", fontsize=9)
     ax.set_ylabel("Toplam enerji yoğunluğunun %'si", color="#aaaacc", fontsize=9)
     ax.set_title(title, color="white", fontsize=10, pad=6)
@@ -180,6 +184,7 @@ for p_ref, label, color, ls, lw in REF_MODELS:
 _, _, t0_lcdm, _, _ = integrate_model(LCDM)
 ax_a.axvline(t0_lcdm, color="white", ls=":", lw=1, alpha=0.4)
 ax_a.axhline(1.0,     color="white", ls=":", lw=1, alpha=0.3)
+ax_a.set_ylim(0,5)
 ax_q.axhline(0,       color="white", ls="--", lw=1, alpha=0.5, label="q=0 geçişi")
 
 random_models = []
