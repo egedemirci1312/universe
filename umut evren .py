@@ -166,7 +166,9 @@ for ax in [ax_a, ax_H, ax_q, ax_c1, ax_c2, ax_c3]:
 
 # Üst satır: referans + rastgele modeller
 N_RANDOM = 6
-SEEDS    = range(N_RANDOM)
+BASE_SEED = np.random.SeedSequence().entropy   # her çalıştırmada farklı
+SEEDS     = [BASE_SEED + i for i in range(N_RANDOM)]
+print(f"Base seed: {BASE_SEED}")
 cmap     = plt.cm.plasma
 colors   = [cmap(i / N_RANDOM) for i in range(N_RANDOM)]
 
