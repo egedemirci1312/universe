@@ -87,14 +87,16 @@ z_arr  = np.linspace(0, 5, 500)
 z_comp = np.logspace(-1, 4, 800)
 
 def integrate_model(p):
-    a_t = odeint(friedmann_eq, a0, t_span,
+    a = odeint(friedmann_eq, a0, t_span,
                  args=(p["Ho"],p["Om"],p["Ol"],p["Or"],p["Ok"],p["w"])).flatten()
     today_idx = np.argmin(np.abs(a_t - 1.0))
     t_today   = t_span[today_idx]
     H_arr = np.array([hubble_parameter(z, **{k:p[k] for k in ("Ho","Om","Ol","Or","Ok","w")}) for z in z_arr])
     q_arr = np.array([deceleration_parameter(z, **{k:p[k] for k in ("Om","Ol","Or","Ok","w")}) for z in z_arr])
     a = np.where(np.isfinite(a) & (a < 1e3), a, np.nan)
-if np.isnan(a).any():
+
+    if np.isnan(a).any():
+
     a[np.argmax(np.isnan(a)):] = np.nan
 
     return t_span, a_t, t_today, H_arr, q_arr
@@ -126,7 +128,7 @@ def plot_composition(ax, p, title):
 
     ax.set_xscale("log")
     ax.set_xlim(0.1, 1e4)
-    ax_a.set_ylim(0, 100)
+    ax.set_ylim(0, 100)
     ax.set_xlabel("Kırmızıya kayma $z$ (log ölçek)", color="#aaaacc", fontsize=9)
     ax.set_ylabel("Toplam enerji yoğunluğunun %'si", color="#aaaacc", fontsize=9)
     ax.set_title(title, color="white", fontsize=10, pad=6)
